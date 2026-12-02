@@ -77,6 +77,22 @@ def afficher_livres():
         print("Categorie :", livre["categorie"])
         print("Annee :", livre["annee"])
         print("Exemplaires :", livre["total"])
+
+
+def modifier_livre():
+    try:
+        id_livre = int(input("ID du livre a modifier : "))
+    except ValueError:
+        print("ID invalide !")
+        return
+
+    for livre in livres:
+        if livre["id"] == id_livre:
+            livre["titre"] = input("Nouveau titre : ")
+            print("Livre modifie avec succes !")
+            return
+
+    print("Livre introuvable !")
 def rechercher():
     valeur = input("Recherche : ").strip().lower()
     trouve = False
@@ -99,6 +115,25 @@ def rechercher():
 
     if trouve == False:
         print("Aucun resultat trouve")
+def supprimer_livre():
+    try:
+        id_livre = int(input("ID du livre a supprimer : "))
+    except ValueError:
+        print("ID invalide !")
+        return
+
+    for livre in livres:
+        if livre["id"] == id_livre:
+            confirmation = input("Confirmer (oui/non) : ")
+
+            if confirmation.lower() == "oui":
+                livres.remove(livre)
+                print("Livre supprime avec succes !")
+            else:
+                print("Suppression annulee !")
+            return
+
+    print("Livre introuvable !")
 def quitter():
     print("Au revoir !")
 while True:
@@ -108,6 +143,8 @@ while True:
     print("1. Ajouter un livre")
     print("2. Afficher les livres")
     print("3.rechercher un livre")
+    print("4. Modifier un livre")
+    print("5. Supprimer un livre")
     print("0. Quitter")
     choix = input("\nVotre choix : ")
     if choix == "1":
@@ -116,6 +153,10 @@ while True:
         afficher_livres()
     elif choix=="3":
         rechercher()
+    elif choix == "4":
+        modifier_livre()
+    elif choix == "5":
+        supprimer_livre()
     elif choix == "0":
         quitter()
         break
